@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tu Destino</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #f9f9f9; display: flex; align-items: center;
+            justify-content: center; min-height: 90vh; text-align: center;
+        }
+        .container { max-width: 700px; }
+        .profecia { font-size: 2.2em; font-weight: 500; line-height: 1.6; color: #333; }
+        .nombre { color: #28a745; font-weight: 700; }
+        .numero { color: #007bff; font-weight: 700; }
+        .lugar { color: #ffc107; font-weight: 700; }
+        .comida { color: #17a2b8; font-weight: 700; }
+        .reiniciar-link { margin-top: 30px; font-size: 1.1em; font-weight: 600; color: #007bff; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <p class="profecia">
+            {% if destino == 0 %}
+                
+                Soy el adivino del Dojo, 
+                <span class="nombre">{{ session['nombre_usuario'] }}</span> 
+                tendrá un viaje muy largo dentro de 
+                <span class="numero">{{ session['numero_anios'] }}</span> 
+                años a 
+                <span class="lugar">{{ session['lugar_viaje'] }}</span> 
+                y estará el resto de sus días preparando 
+                <span class="comida">{{ session['comida_favorita'] }}</span> 
+                para todas las personas que quiere.
+            
+            {% else %}
+                
+                Soy el adivino del Dojo, 
+                <span class="nombre">{{ session['nombre_usuario'] }}</span> 
+                tendrá 
+                <span class="numero">{{ session['numero_anios'] }}</span> 
+                años de mala suerte, nunca conocerá 
+                <span class="lugar">{{ session['lugar_viaje'] }}</span> 
+                y jamás volvió a comer 
+                <span class="comida">{{ session['comida_favorita'] }}</span>.
+
+            {% endif %}
+        </p>
+        
+        <a href="/" class="reiniciar-link">
+            ¡Jugar de nuevo!
+        </a>
+    </div>
+
+</body>
+</html>

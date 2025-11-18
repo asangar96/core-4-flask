@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego del Destino</title>
+    
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #f9f9f9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        h1 {
+            font-size: 2.5em;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+        .subtitulo {
+            font-size: 1.1em;
+            color: #555;
+            margin-bottom: 25px;
+        }
+        .form-container {
+            background-color: #0060ff;
+            padding: 30px;
+            border-radius: 12px;
+            width: 400px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-container label {
+            display: block;
+            color: white;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .form-container input[type="text"],
+        .form-container input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1em;
+        }
+        .submit-button {
+            background-color: #40c4ff;
+            color: white;
+            font-weight: 700;
+            font-size: 1.1em;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            width: 100%;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .submit-button:hover {
+            background-color: #00b0ff;
+        }
+    </style>
+</head>
+<body>
+    <h1>¿Quieres conocer tu futuro?</h1>
+    <p class="subtitulo">Coloca las respuestas y te diremos tu destino</p>
+    <form action="/enviar" method="POST">
+        <div class="form-container">
+
+            <div class="form-group">
+                <label for="nombre">Tu nombre:</label>
+                <input type="text" id="nombre" name="nombre_usuario">
+            </div>
+
+            <div class="form-group">
+                <label for="lugar">Un lugar:</label>
+                <input type="text" id="lugar" name="lugar_viaje">
+            </div>
+
+            <div class="form-group">
+                <label for="numero">Un número:</label>
+                <input type="number" id="numero" name="numero_anios">
+            </div>
+
+            <div class="form-group">
+                <label for="comida">Tu comida favorita:</label>
+                <input type="text" id="comida" name="comida_favorita">
+            </div>
+
+            <button type="submit" class="submit-button">
+                Ver mi destino
+            </button>
+
+        </div>
+    </form>
+
+</body>
+</html>
